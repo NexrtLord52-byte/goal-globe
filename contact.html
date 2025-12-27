@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <!-- <link rel="stylesheet" href="styles/style.css"> -->
+</head>
+<style> 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #b1e200;
+  --dark: #1d1d1d;
+  --dark-olive: #33351b;
+  --white: #fff;
+  --radius: 20px;
+  --transition: .3s ease;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--green);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: black;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #b1e200;
+  box-shadow: 0 3px 5px rgba(0,0,0,.1);
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 55px;
+  padding: 0 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+
+.menu-button {
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+}
+
+
+.hideOnMobile {
+  display: none;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100vh;
+  background-color: #1d1d1d;
+  padding-top: 60px;
+  transition: right 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar a {
+  color: #b1e200;
+  font-size: 28px;
+  margin-left: 20px;
+}
+
+
+.sidebar.show {
+  right: 0;
+}
+
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 80px;
+  padding: 20px;
+  background: var(--dark);
+  color: var(--green);
+}
+
+.left-contact-flex img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+
+.right-contact-flex h3 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.right-contact-flex p {
+  margin: 10px 0 20px;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.right-contact-flex input,
+.right-contact-flex .message,
+.right-contact-flex .submit {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--green);
+  background: var(--dark-olive);
+  padding: 12px;
+  color: var(--green);
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.right-contact-flex .message {
+  height: 100px;
+}
+
+.right-contact-flex .submit {
+  background: transparent;
+  border: 3px solid var(--green);
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.right-contact-flex .submit:hover {
+  background: var(--green);
+  color: black;
+}
+
+
+footer {
+  background: var(--dark);
+  color: var(--green);
+  margin-top: 40px;
+}
+
+.footer-div {
+  padding: 40px 20px;
+}
+
+.footer-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+
+.footer-div ul {
+  list-style: none;
+  line-height: 30px;
+}
+
+.footer-div a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.social-container img {
+  width: 40px;
+  margin-right: 10px;
+}
+
+
+.right-footer-flex h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.form-email,
+.submit-form {
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 12px;
+  border: 1px solid var(--green);
+  background: var(--dark-olive);
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.submit-form {
+  background: transparent;
+  border: 3px solid var(--green);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.submit-form:hover {
+  background: var(--green);
+  color: black;
+}
+
+.footer-logo {
+  text-align: center;
+  font-size: 80px;
+  margin-top: 20px;
+}
+
+
+@media (min-width: 768px) {
+
+ 
+  .hideOnMobile {
+    display: block;
+    margin-left: auto;
+    padding-right: 10px;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+
+  .contact-container {
+    flex-direction: row;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .left-contact-flex,
+  .right-contact-flex {
+    flex: 1;
+  }
+
+  .left-contact-flex img {
+    width: 100%;
+  }
+
+  .footer-flex {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .right-footer-flex,
+  .left-footer-flex {
+    width: 50%;
+  }
+  .footer-logo {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .right-contact-flex h3 {
+    font-size: 48px;
+  }
+
+  .footer-logo {
+    font-size: 120px;
+  }
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  padding: 8px 14px;
+  display: inline-block;
+}
+
+.sidebar .nav-link {
+  width: 100%;
+}
+
+
+.nav-link.active {
+  color: #fff;
+  background-color: #007bff;
+  border-radius: 6px;
+}
+
+
+.nav-link:hover {
+  background-color: rgba(0, 123, 255, 0.15);
+}
+
+
+.nav-link.active:hover {
+  background-color: #007bff;
+}
+
+</style>
+<body>
+   <nav>
+    <ul class="sidebar">
+      <li><a href="#" id="closeSidebar">
+        <img style="margin-left:180px;width:40px;" src="close.png" alt="Close Menu">
+      </a></li>
+
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <ul>
+      <li><a href="index.html"><h2>Goal Globe</h2></a></li>
+
+      <li class="hideOnMobile">
+        <a href="#" id="desktopMenuBtn"><h2>Menu</h2></a>
+      </li>
+
+      <li class="menu-button">
+        <a href="#" id="mobileMenuBtn">
+          <img src="menu.png" alt="Menu">
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="contact-container">
+      <div class="left-contact-flex">
+        <img src="contact-img.jpg" alt="">        
+      </div>
+      <div class="right-contact-flex">
+        <h3>          
+          Get In Touch
+        </h3>
+        <p>
+          We would love to have you on our team!
+        </p>
+
+        <form>
+          <label for="fname">
+            First name *
+          </label><br>
+          <input type="text"><br>
+
+          <label for="Lname">
+            Last name *
+          </label><br>
+          <input type="text"><br>
+
+          <label for="Email">
+            Email *
+          </label><br>
+          <input type="email"><br>
+
+          <label for="pnumber">
+            Phone 
+          </label><br>
+          <input type="number"><br>
+
+          <label for="Message">
+            Message
+          </label><br>
+          <input type="text" class="message"><br>
+          <input type="submit" class="submit">
+        </form>
+        
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+  
+
+  <footer>
+    <div class="footer-div">
+      <div class="footer-flex">
+        <div class="left-footer-flex">
+          <ul>
+            <li>123-456-7890</li>
+            <a href="#">
+              <li>
+                info@mysite.com
+              </li>
+            </a>
+            <li>
+              500 Terry Francine St. San francisco, CA 94158
+            </li>
+          </ul>
+
+          <div class="list">
+            <ul>
+              <a href="#">
+                <li>
+                  Privacy Policy
+                </li>
+              </a>
+
+              <a href="#">
+                <li>
+                  Accessibility Statement
+                </li>
+              </a>
+            </ul>
+          </div>
+
+          <div class="social-container">
+            <a href="#">
+              <img src="Instagram.png" alt="">
+            </a>
+            <a href="#">
+              <img src="/Facebook.png" alt="">
+            </a>
+            <a href="#">
+              <img src="/YouTube.png" alt="">
+            </a>
+            <a href="#">
+              <img src="/TikTok.png" alt="">
+            </a>
+          </div>
+        </div>
+
+        <div class="right-footer-flex">
+          <h2>
+            Stay Connected!
+          </h2>
+
+          <form>
+            <label for="Email">
+              Email
+            </label><br>
+            <input type="email" name="Email" class="form-email"><br>
+
+            <input type="checkbox" value="Javascript" class="checkbox">
+            <label for="Javascript"> 
+              I agree to terms and conditions
+            </label><br>
+
+            <input type="submit" 
+              value="Submit" class="submit-form">
+          </form>
+        </div>
+      </div>
+
+   
+
+    <p>
+      © 2035 by Goal Globe. Powered and secured by <Span style="text-decoration: underline;">
+        <a href="#">
+          Timileyin
+        </a>
+      </Span>
+    </p>
+    </div>    
+  </footer>
+<script>
+    
+    const sidebar = document.querySelector(".sidebar");
+    const mobileMenuBtn = document.querySelector("#mobileMenuBtn");
+    const desktopMenuBtn = document.querySelector("#desktopMenuBtn");
+    const closeSidebar = document.querySelector("#closeSidebar");
+
+    mobileMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    desktopMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    closeSidebar.addEventListener("click", () => sidebar.classList.remove("show"));
+
+ 
+    const animatedElements = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedElements.forEach(el => observer.observe(el));
+  </script>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  let currentPage = window.location.pathname.split('/').pop();
+
+
+  if (currentPage === '') {
+    currentPage = 'index.html';
+  }
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href');
+
+    if (linkPage === currentPage) {
+      link.classList.add('active');
+    }
+  });
+</script> 
+</body>
+</html>

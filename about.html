@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+</head>
+<style> 
+*{
+  padding: 0;
+  margin: 0;
+}
+   
+body {
+  min-height: 100vh;
+  background-color: rgb(177, 226, 0);
+  color: rgb(177, 226, 0);
+  margin-bottom: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #b1e200;
+  box-shadow: 0 3px 5px rgba(0,0,0,.1);
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 55px;
+  padding: 0 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+
+.menu-button {
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+}
+
+
+.hideOnMobile {
+  display: none;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100vh;
+  background-color: #1d1d1d;
+  padding-top: 60px;
+  transition: right 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar a {
+  color: #b1e200;
+  font-size: 28px;
+  margin-left: 20px;
+}
+
+
+.sidebar.show {
+  right: 0;
+}
+
+@media (max-width: 800px) {
+  .hideOnMobile {
+    display: none;
+  }
+}
+
+
+@media(max-width: 800px) {
+  .hideOnMobile {
+    display: none;
+  }
+  .menu-button {
+    display: block;
+  }
+  .header-background {
+    width: 100%;
+  }
+
+  .about-container {
+    width: 100%;
+  }
+} 
+
+@media(max-width: 400px) {
+  .sidebar {
+    width: 100%;
+  }
+}
+
+.about-container {
+  background-color: rgb(29, 29, 29);
+  display: flex;
+  justify-content: space-between;  
+  margin-top: 50px;
+}
+
+.left-about-flex {
+  padding: 50px;
+}
+
+.left-about-flex h3 {
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: -2px;
+}
+
+.left-about-flex p {
+  margin: 25px;
+  margin-left: 0;
+  font-size: 17.6px;
+  width: 430px;
+  line-height: 25px;
+}
+
+
+
+
+.footer-div {
+  margin-top: 10px;
+  background-color: rgb(29, 29, 29);
+  color: rgb(177, 226, 0);
+  padding: 50px;
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-div ul {
+  list-style: none;
+  padding: 15px;
+  line-height: 35px;
+  font-size: 18px;
+}
+
+.footer-div a {
+  text-decoration: none;
+  color: rgb(177, 226, 0);
+}
+
+.left-footer-flex .social-container{
+  margin: 30px 11px;
+}
+
+.right-footer-flex h2 {
+  padding-bottom: 10px;
+  font-size: 45px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.right-footer-flex {
+  padding: 10px;
+  
+}
+
+.right-footer-flex form {
+  font-size: 18px;
+}
+
+.right-footer-flex input{
+  margin-bottom: 10px;
+}
+
+.right-footer-flex .form-email {
+  background-color: rgb(51, 53, 27);
+  border: 1px solid rgb(177, 226, 0);
+  padding: 10px;
+  width: 480px;
+  color: #b1e200;
+  font-size: 18px;
+  border-radius: 30px;
+  margin-top: 10px;
+  margin-bottom: 20px;  
+}
+
+.right-footer-flex .form-email:hover {
+  background-color: rgb(68, 71, 36);
+}
+
+.submit-form {
+  background-color: rgb(29, 29, 29);
+  border: 3px solid rgb(177, 226, 0);
+  padding: 13px;
+  width: 510px;
+  border-radius: 30px;
+  color: rgb(177, 226, 0);
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: background-color 0.9;
+}
+
+.submit-form:hover {
+  background-color: rgb(177, 226, 0);
+  color: black;
+
+  font-size: 20px;
+}
+
+.footer-logo {
+  font-size: 115px;
+  text-align: center;
+}
+
+
+@media (max-width: 1024px) {
+  .about-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-about-flex p {
+    width: 100%;
+  }
+
+  .right-about-flex img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .right-footer-flex .form-email,
+  .submit-form {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+  nav h2 {
+    font-size: 18px;
+  }
+
+  .left-about-flex {
+    padding: 25px;
+  }
+
+  .left-about-flex h3 {
+    font-size: 30px;
+  }
+
+  .left-about-flex p {
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .right-about-flex img {
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar li {
+    font-size: 32px;
+    margin-left: 30px;
+  }
+
+  .footer-div {
+    padding: 30px 20px;
+  }
+
+  .right-footer-flex h2 {
+    font-size: 32px;
+  }
+
+  .footer-logo {
+    font-size: 60px;
+  }
+}
+@media (max-width: 600px) {
+  .sidebar {
+    width: 70vw;   
+  }
+}
+
+@media (max-width: 400px) {
+  .left-about-flex h3 {
+    font-size: 26px;
+  }
+
+  .footer-logo {
+    font-size: 45px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+</style>
+<body>
+
+ <nav>
+  
+      <li><a href="index.html"><h1>Goal Globe</h1></a></li>
+
+     
+      
+  </nav>
+  <section>
+    <div class="about-container">
+      <div class="left-about-flex">
+        <h3>
+          Explore Our Passion
+        </h3>
+
+        <p>
+          At Goal Globe, our passion for soccer fuels everything we do. 
+          We are committed to bringing fans the very best in soccer content, 
+          whether you're following your favorite team, player, or the global 
+          soccer scene. Our mission is to provide insightful analysis that goes 
+          beyond the headlines, offering a deeper <br> understanding of the game and 
+          the stories that shape it. From expert breakdowns to trending topics, 
+          we keep you informed and connected to the world of soccer.
+        </p>
+        <p>
+          We focus on delivering exclusive player insights that give you a unique 
+          perspective on the stars of the game. Through in-depth profiles and expert 
+          commentary, we offer fans a closer look at the lives, journeys, and performances 
+          of soccer’s biggest names. Our team of writers and analysts work to keep you in 
+          the know, with content that enhances your appreciation for the sport’s intricate 
+          details and exciting moments.
+        </p>
+      </div>
+      <div class="right-about-flex">
+        <img src="Images/about-img.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-div">
+      <div class="footer-flex">
+        <div class="left-footer-flex">
+          <ul>
+            <li>123-456-7890</li>
+            <a href="#">
+              <li>
+                info@mysite.com
+              </li>
+            </a>
+            <li>
+              500 Terry Francine St. San francisco, CA 94158
+            </li>
+          </ul>
+
+          <div class="list">
+            <ul>
+              <a href="#">
+                <li>
+                  Privacy Policy
+                </li>
+              </a>
+
+              <a href="#">
+                <li>
+                  Accessibility Statement
+                </li>
+              </a>
+            </ul>
+          </div>
+
+          <div class="social-container">
+            <a href="#">
+              <img src="Images/Instagram.png" alt="">
+            </a>
+            <a href="#">
+              <img src="Images/Facebook.png" alt="">
+            </a>
+            <a href="#">
+              <img src="Images/YouTube.png" alt="">
+            </a>
+            <a href="#">
+              <img src="Images/TikTok.png" alt="">
+            </a>
+          </div>
+        </div>
+
+        <div class="right-footer-flex">
+          <h2>
+            Stay Connected!
+          </h2>
+
+          <form>
+            <label for="Email">
+              Email
+            </label><br>
+            <input type="email" name="Email" class="form-email"><br>
+
+            <input type="checkbox" value="Javascript" class="checkbox">
+            <label for="Javascript"> 
+              I agree to terms and conditions
+            </label><br>
+
+            <input type="submit" 
+              value="Submit" class="submit-form">
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-logo">
+      <a href="index.html">
+        <h1>
+          Goal Globe
+        </h1>
+      </a>
+    </div>
+
+    <p>
+      © 2035 by Goal Globe. Powered and secured by <Span style="text-decoration: underline;">
+        <a href="#">
+          Timileyin
+        </a>
+      </Span>
+    </p>
+    </div>    
+  </footer>
+<script>
+   
+    const sidebar = document.querySelector(".sidebar");
+    const mobileMenuBtn = document.querySelector("#mobileMenuBtn");
+    const desktopMenuBtn = document.querySelector("#desktopMenuBtn");
+    const closeSidebar = document.querySelector("#closeSidebar");
+
+    mobileMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    desktopMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    closeSidebar.addEventListener("click", () => sidebar.classList.remove("show"));
+
+   
+    const animatedElements = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedElements.forEach(el => observer.observe(el));
+  </script>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  let currentPage = window.location.pathname.split('/').pop();
+
+  if (currentPage === '') {
+    currentPage = 'index.html';
+  }
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href');
+
+    if (linkPage === currentPage) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+
+</body>
+</html>

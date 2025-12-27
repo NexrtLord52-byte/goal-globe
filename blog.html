@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+  
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden; 
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgb(177, 226, 0);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #b1e200;
+  box-shadow: 0 3px 5px rgba(0,0,0,.1);
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 55px;
+  padding: 0 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+
+.menu-button {
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+}
+
+
+.hideOnMobile {
+  display: none;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 260px;
+  height: 100vh;
+  background-color: #1d1d1d;
+  padding-top: 60px;
+  transition: right 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar a {
+  color: #b1e200;
+  font-size: 28px;
+  margin-left: 20px;
+}
+
+
+.sidebar.show {
+  right: 0;
+}
+
+
+
+.menu-button {
+  display: none;
+}
+
+
+.container {
+  margin-top: 80px;
+  background-color: rgb(29, 29, 29);
+  padding: 30px 20px;
+  width: 100%;
+}
+
+.container h1 {
+  color: rgb(177, 226, 0);
+  font-size: 35px;
+  font-weight: 900;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+
+.post-content-flex {
+  background-color: rgb(177, 226, 0);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 40px;
+  color: black;
+}
+
+.post-content-flex img {
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.post-content-flex a {
+  text-decoration: none;
+}
+
+.right-post-flex {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  margin: 0 auto;
+  opacity: 0.85;
+}
+
+.right-post-flex h4 {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 32px;
+  color: rgb(20, 20, 20);
+  margin-bottom: 10px;
+}
+
+.right-post-flex p {
+  font-size: 16px;
+  line-height: 22px;
+  margin-bottom: 60px;
+  color: rgb(20, 20, 20);
+}
+
+.border-div {
+  width: 100%;
+  border-bottom: 1px solid rgb(156, 156, 156);
+  margin-bottom: 8px;
+}
+
+.comments {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comments p {
+  font-size: 12px;
+}
+
+.like-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-div {
+  background-color: rgb(29, 29, 29);
+  color: rgb(177, 226, 0);
+  padding: 50px 20px;
+  width: 100%;
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-div ul {
+  list-style: none;
+  line-height: 35px;
+  font-size: 18px;
+}
+
+.footer-div a {
+  text-decoration: none;
+  color: rgb(177, 226, 0);
+}
+
+.left-footer-flex .social-container {
+  margin: 30px 0;
+}
+
+.right-footer-flex {
+  padding: 10px;
+}
+
+.right-footer-flex h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.right-footer-flex form {
+  font-size: 18px;
+}
+
+.right-footer-flex input {
+  margin-bottom: 10px;
+}
+
+
+.right-footer-flex .form-email,
+.submit-form {
+  width: 100%;
+  max-width: 480px;
+  background-color: rgb(51, 53, 27);
+  border: 1px solid rgb(177, 226, 0);
+  padding: 10px;
+  border-radius: 30px;
+  font-size: 18px;
+  color: rgb(177, 226, 0);
+}
+
+.submit-form {
+  border: 3px solid rgb(177, 226, 0);
+  background-color: rgb(29, 29, 29);
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: all .3s ease-in-out;
+}
+
+.submit-form:hover {
+  background-color: rgb(177, 226, 0);
+  color: black;
+}
+
+.footer-logo {
+  font-size: 80px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+
+@media (min-width: 900px) {
+  .post-content-flex {
+    flex-direction: row; 
+  }
+
+  .container {
+    padding: 30px 120px;
+  }
+
+  .right-footer-flex h2 {
+    font-size: 45px;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .footer-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .footer-logo {
+    font-size: 60px;
+  }
+}
+
+
+@media (max-width: 500px) {
+  nav h2 {
+    font-size: 18px;
+  }
+
+  .sidebar li {
+    font-size: 25px;
+  }
+
+  .right-post-flex h4 {
+    font-size: 20px;
+  }
+
+  .right-post-flex p {
+    font-size: 14px;
+  }
+
+  .footer-logo {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 380px) {
+  nav a {
+    padding: 0 10px;
+  }
+
+  .right-footer-flex h2 {
+    font-size: 28px;
+  }
+}
+
+  </style>
+</head>
+<body>
+   <nav>
+    <ul class="sidebar">
+      <li><a href="#" id="closeSidebar">
+        <img style="margin-left:180px;width:40px;" src="close.png" alt="Close Menu">
+      </a></li>
+
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <ul>
+      <li><a href="index.html"><h2>Goal Globe</h2></a></li>
+
+      <li class="hideOnMobile">
+        <a href="#" id="desktopMenuBtn"><h2>Menu</h2></a>
+      </li>
+
+      <li class="menu-button">
+        <a href="#" id="mobileMenuBtn">
+          <img src="menu.png" alt="Menu">
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section>
+    <div class="container">
+      <h1>
+        All Posts
+      </h1>
+
+      <div class="post-container">
+        <div class="post-content-flex">
+          <div>
+            <img src="player-ball.webp" alt="">
+          </div>
+          <div class="right-post-flex">
+            <p class="time-read">
+              2 min read
+            </p>
+            <a href="01-post.html">   
+              <h4>
+                Ultimate Guide to Soccer Transfers: 
+                Latest News and Rumors
+              </h4>
+              <p>
+                Soccer fans around the world are always keeping a 
+                close eye on the latest news and rumors in the world 
+                of soccer transfers. Whether it's...
+              </p>             
+            </a>
+          <div class="border-div"></div>
+            <div class="comments">
+              <div class="left-comment">
+                <span style="margin-right: 10px; font-size: 13px;">0 views</span>
+                <span style="font-size: 13px;">0 comments</span>
+              </div>
+              <div class="right-comment">
+                <div class="like-container">
+                  <div class="action">
+                    <i class="unlike-heart fa-regular fa-heart" style="color: #bd0a0a;"></i>
+                    <i class="like-heart fa-solid fa-heart"></i>
+                  </div>
+                <div>
+                  <span>0</span>
+                </div>
+              </div>
+            </div>                
+          </div>
+          </div>
+        </div> 
+        <div class="post-content-flex">
+          <div>
+            <img src="ball.webp" alt="">
+          </div>
+          <div class="right-post-flex">
+            <p class="time-read">
+              2 min read
+            </p>
+            <a href="02-post.html">
+              <h4>
+                In-Depth Analysis: Key Players Shaping the 
+                Future of Soccer
+              </h4>
+              <p>
+                Soccer enthusiasts around the globe are always on the 
+                lookout for the next big thing in the world of football. 
+                With the start of a new...
+              </p> 
+            </a>
+            <div class="border-div"></div>
+              <div class="comments">
+                <div class="left-comment">
+                  <span style="margin-right: 10px; font-size: 13px;">0 views</span>
+                  <span style="font-size: 13px;">0 comments</span>
+                </div>
+                <div class="right-comment">
+                  <div class="like-container">
+                    <div class="action">
+                      <i class="unlike-heart fa-regular fa-heart" style="color: #bd0a0a;"></i>
+                      <i class="like-heart fa-solid fa-heart"></i>
+                    </div>
+                  <div>
+                    <span>0</span>
+                  </div>
+                  </div>
+                </div>                
+              </div>
+            </div>
+          </div>
+        </div>
+            
+
+          <div class="post-content-flex">
+            <div>
+              <img src="players.webp" alt="">
+            </div>
+            <div class="right-post-flex">
+              <p class="time-read">
+                3 min read
+              </p>
+              <a href="03-post.html">
+                <h4>
+                  Top 10 Soccer Teams to Watch in 2021
+                </h4>
+                <p style="margin-bottom: 130px;">
+                  Soccer enthusiasts around the globe are 
+                  always on the lookout for the next big 
+                  thing in the world of football. With the 
+                  start of a new...
+                </p> 
+              </a>
+            <div class="border-div"></div>
+            <div class="comments">
+              <div class="left-comment">
+                <span style="margin-right: 10px; font-size: 13px;">0 views</span>
+                <span style="font-size: 13px;">0 comments</span>
+              </div>
+              <div class="right-comment">
+                <div class="like-container">
+                  <div class="action">
+                    <i class="unlike-heart fa-regular fa-heart" style="color: #bd0a0a;"></i>
+                    <i class="like-heart fa-solid fa-heart"></i>
+                  </div>
+                <div>
+                  <span>0</span>
+                </div>
+              </div>                
+            </div>
+          </div>       
+      </div>
+    </div>
+  </section>
+ 
+  <footer>
+    <div class="footer-div">
+      <div class="footer-flex">
+        <div class="left-footer-flex">
+          <ul>
+            <li>123-456-7890</li>
+            <a href="#">
+              <li>
+                info@mysite.com
+              </li>
+            </a>
+            <li>
+              500 Terry Francine St. San francisco, CA 94158
+            </li>
+          </ul>
+
+          <div class="list">
+            <ul>
+              <a href="#">
+                <li>
+                  Privacy Policy
+                </li>
+              </a>
+
+              <a href="#">
+                <li>
+                  Accessibility Statement
+                </li>
+              </a>
+            </ul>
+          </div>
+
+          <div class="social-container">
+            <a href="#">
+              <img src="Instagram.png" alt="">
+            </a>
+            <a href="#">
+              <img src="Facebook.png" alt="">
+            </a>
+            <a href="#">
+              <img src="YouTube.png" alt="">
+            </a>
+            <a href="#">
+              <img src="TikTok.png" alt="">
+            </a>
+          </div>
+        </div>
+
+        <div class="right-footer-flex">
+          <h2>
+            Stay Connected!
+          </h2>
+
+          <form>
+            <label for="Email">
+              Email
+            </label><br>
+            <input type="email" name="Email" class="form-email"><br>
+
+            <input type="checkbox" value="Javascript" class="checkbox">
+            <label for="Javascript"> 
+              I agree to terms and conditions
+            </label><br>
+
+            <input type="submit" 
+              value="Submit" class="submit-form">
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-logo">
+      <a href="index.html">
+        <h1>
+          Goal Globe
+        </h1>
+      </a>
+    </div>
+
+    <p>
+      © 2035 by Goal Globe. Powered and secured by <Span style="text-decoration: underline;">
+        <a href="#">
+          Timileyin
+        </a>
+      </Span>
+    </p>
+    </div>    
+  </footer> 
+
+<script>
+    
+    const sidebar = document.querySelector(".sidebar");
+    const mobileMenuBtn = document.querySelector("#mobileMenuBtn");
+    const desktopMenuBtn = document.querySelector("#desktopMenuBtn");
+    const closeSidebar = document.querySelector("#closeSidebar");
+
+    mobileMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    desktopMenuBtn.addEventListener("click", () => sidebar.classList.add("show"));
+    closeSidebar.addEventListener("click", () => sidebar.classList.remove("show"));
+
+    const animatedElements = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedElements.forEach(el => observer.observe(el));
+  </script>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  let currentPage = window.location.pathname.split('/').pop();
+
+
+  if (currentPage === '') {
+    currentPage = 'index.html';
+  }
+
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href');
+
+    if (linkPage === currentPage) {
+      link.classList.add('active');
+    }
+  });
+</script>
+  
+</body>
+</html>
+
